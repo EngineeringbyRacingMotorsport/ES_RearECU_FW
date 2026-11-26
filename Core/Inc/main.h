@@ -63,6 +63,14 @@ void Error_Handler(void);
 #define RfSTArefriinverter_GPIO_Port GPIOC
 #define RfSTArefrimot_Pin GPIO_PIN_15
 #define RfSTArefrimot_GPIO_Port GPIOC
+#define RfANLtempoutinv_Pin GPIO_PIN_0
+#define RfANLtempoutinv_GPIO_Port GPIOA
+#define RfANLtempininv_Pin GPIO_PIN_1
+#define RfANLtempininv_GPIO_Port GPIOA
+#define RfANLtempinmot_Pin GPIO_PIN_2
+#define RfANLtempinmot_GPIO_Port GPIOA
+#define RfANLtempoutmot_Pin GPIO_PIN_3
+#define RfANLtempoutmot_GPIO_Port GPIOA
 #define RfSTAbrkledR_Pin GPIO_PIN_4
 #define RfSTAbrkledR_GPIO_Port GPIOA
 #define RfSTAbrkledG_Pin GPIO_PIN_5
@@ -88,6 +96,10 @@ typedef struct {
 		//Analog
 		uint16_t RfSIGlvs;
 		uint16_t RfSHU;
+		uint16_t RfANLtempoutinv;
+		uint16_t RfANLtempininv;
+		uint16_t RfANLtempinmot;
+		uint16_t RfANLtempoutmot;
 		//Digital
 		uint8_t RfSDChvd;
 		uint8_t RfSDCtsms;
@@ -112,6 +124,10 @@ typedef struct {
 	//Analog
 	uint16_t RpSIGlvs;
 	uint16_t RpSHU;
+	uint16_t RfANLtempoutinv;
+	uint16_t RfANLtempininv;
+	uint16_t RfANLtempinmot;
+	uint16_t RfANLtempoutmot;
 	//Digital
 	uint8_t RpSDChvd;
 	uint8_t RpSDCtsms;

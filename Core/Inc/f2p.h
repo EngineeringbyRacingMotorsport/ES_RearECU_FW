@@ -10,7 +10,7 @@
 
 #include "main.h"
 
-void DMA2DICCF(volatile DICCF_t *DICCF, uint32_t *buffer);
+void DMA2DICCF(volatile DICCF_t *DICCF, uint32_t *buffer1,  uint32_t *buffer2);
 void DIG2DICCF(volatile DICCF_t *DICCF);
 void DICCF2DICCP(volatile DICCF_t *DICCF, volatile DICCP_t *DICCP);
 

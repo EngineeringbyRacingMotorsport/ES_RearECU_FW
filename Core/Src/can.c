@@ -29,7 +29,7 @@
 		if (HAL_FDCAN_Start(hfdcan) != HAL_OK) Error_Handler();
 	}
 
-	void CAN_Msg_Maker(volatile DICCP_t *DICCP, uint8_t *Msg1, uint8_t *Msg2, uint8_t *Msg3)
+	void CAN_Msg_Maker(volatile DICCP_t *DICCP, uint8_t *Msg1, uint8_t *Msg2, uint8_t *Msg3,  uint8_t *Msg4)
 	{
 		Msg1[0] |= ((DICCP->RpSDChvd & 0x01) << 0);
 		Msg1[0] |= ((DICCP->RpSDCtsms & 0x01) << 1);
@@ -67,6 +67,18 @@
 		Msg3[5] |= DICCP->IpErrH1;
 		Msg3[6] |= DICCP->IpErrL2;
 		Msg3[7] |= DICCP->IpErrH2;
+
+		Msg4[0] |= ((DICCP->RfANLtempoutinv & 0x00FF) << 0);
+		Msg4[1] |= ((DICCP->RfANLtempoutinv & 0xFF00) >> 8);
+
+		Msg4[2] |= ((DICCP->RfANLtempininv & 0x00FF) << 0);
+		Msg4[3] |= ((DICCP->RfANLtempininv & 0xFF00) >> 8);
+
+		Msg4[4] |= ((DICCP->RfANLtempinmot & 0x00FF) << 0);
+		Msg4[5] |= ((DICCP->RfANLtempinmot & 0xFF00) >> 8);
+
+		Msg4[6] |= ((DICCP->RfANLtempoutmot & 0x00FF) << 0);
+		Msg4[7] |= ((DICCP->RfANLtempoutmot & 0xFF00) >> 8);
 	}
 
 	HAL_StatusTypeDef CAN_Send(FDCAN_HandleTypeDef *hfdcan, uint32_t id, uint8_t *data, uint32_t len) {
