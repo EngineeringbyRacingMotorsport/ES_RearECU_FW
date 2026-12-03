@@ -155,7 +155,7 @@ int main(void)
 
 		  CAN_Send(&hfdcan1, 0x203, Msg4, 8);
 
-		  CAN_Send(&hfdcan1, 0x203, Msg4, 4);
+		  CAN_Send(&hfdcan1, 0x204, Msg4, 4);
 
 		  LastCANSendTime = HAL_GetTick();
 	  }
