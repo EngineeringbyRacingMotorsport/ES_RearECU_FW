@@ -8,12 +8,14 @@
 #include "f2p.h"
 
 void DMA2DICCF(volatile DICCF_t *DICCF, uint32_t *buffer1, uint32_t *buffer2) {
-	DICCF->RfSHU = buffer1[0];
-	DICCF->RfSIGlvs = buffer1[1];
-	DICCF->RfANLtempoutinv = buffer2[0];
-	DICCF->RfANLtempininv = buffer2[1];
-	DICCF->RfANLtempinmot = buffer2[2];
-	DICCF->RfANLtempoutmot = buffer2[3];
+	DICCF->RfANLtempoutinv = buffer1[0];
+	DICCF->RfANLtempininv = buffer1[1];
+	DICCF->RfANLtempinmot = buffer1[2];
+	DICCF->RfANLtempoutmot = buffer1[3];
+	DICCF->RfANLRLsus = buffer1[11];
+	DICCF->RfANLRRsus = buffer1[14];
+	DICCF->RfSHU = buffer2[3];
+	DICCF->RfSIGlvs = buffer2[11];
 }
 
 void DIG2DICCF(volatile DICCF_t *DICCF){
@@ -39,10 +41,13 @@ void DICCF2DICCP(volatile DICCF_t *DICCF, volatile DICCP_t *DICCP) {
 	DICCP->RpSIGlvs = ((DICCF->RfSIGlvs*3.3)/2095)*9.195;
 	DICCP->RpSHU = ((DICCF->RfSHU*3.3)/2095)/(0.13*100)*1000;
 
-	DICCP->RfANLtempoutinv = (285.511014f + DICCF->RfANLtempoutinv*(-0.132133629f + DICCF->RfANLtempoutinv*(1.43642903e-05f + DICCF->RfANLtempoutinv*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempoutinv*(8.26813323e-06f + DICCF->RfANLtempoutinv*(-1.47813083e-07f + DICCF->RfANLtempoutinv*2.11592931e-11f)));
-	DICCP->RfANLtempininv = (285.511014f + DICCF->RfANLtempininv*(-0.132133629f + DICCF->RfANLtempininv*(1.43642903e-05f + DICCF->RfANLtempininv*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempininv*(8.26813323e-06f + DICCF->RfANLtempininv*(-1.47813083e-07f + DICCF->RfANLtempininv*2.11592931e-11f)));
-	DICCP->RfANLtempinmot = (285.511014f + DICCF->RfANLtempinmot*(-0.132133629f + DICCF->RfANLtempinmot*(1.43642903e-05f + DICCF->RfANLtempinmot*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempinmot*(8.26813323e-06f + DICCF->RfANLtempinmot*(-1.47813083e-07f + DICCF->RfANLtempinmot*2.11592931e-11f)));
-	DICCP->RfANLtempoutmot = (285.511014f + DICCF->RfANLtempoutmot*(-0.132133629f + DICCF->RfANLtempoutmot*(1.43642903e-05f + DICCF->RfANLtempoutmot*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempoutmot*(8.26813323e-06f + DICCF->RfANLtempoutmot*(-1.47813083e-07f + DICCF->RfANLtempoutmot*2.11592931e-11f)));
+	DICCP->RpANLRRsus = (DICCF->RfANLRRsus*75)/4096;
+	DICCP->RpANLRLsus = (DICCF->RfANLRLsus*75)/4096; ;
+
+	DICCP->RpANLtempoutinv = (285.511014f + DICCF->RfANLtempoutinv*(-0.132133629f + DICCF->RfANLtempoutinv*(1.43642903e-05f + DICCF->RfANLtempoutinv*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempoutinv*(8.26813323e-06f + DICCF->RfANLtempoutinv*(-1.47813083e-07f + DICCF->RfANLtempoutinv*2.11592931e-11f)));
+	DICCP->RpANLtempininv = (285.511014f + DICCF->RfANLtempininv*(-0.132133629f + DICCF->RfANLtempininv*(1.43642903e-05f + DICCF->RfANLtempininv*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempininv*(8.26813323e-06f + DICCF->RfANLtempininv*(-1.47813083e-07f + DICCF->RfANLtempininv*2.11592931e-11f)));
+	DICCP->RpANLtempinmot = (285.511014f + DICCF->RfANLtempinmot*(-0.132133629f + DICCF->RfANLtempinmot*(1.43642903e-05f + DICCF->RfANLtempinmot*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempinmot*(8.26813323e-06f + DICCF->RfANLtempinmot*(-1.47813083e-07f + DICCF->RfANLtempinmot*2.11592931e-11f)));
+	DICCP->RpANLtempoutmot = (285.511014f + DICCF->RfANLtempoutmot*(-0.132133629f + DICCF->RfANLtempoutmot*(1.43642903e-05f + DICCF->RfANLtempoutmot*2.09684492e-10f))) / (1.0f + DICCF->RfANLtempoutmot*(8.26813323e-06f + DICCF->RfANLtempoutmot*(-1.47813083e-07f + DICCF->RfANLtempoutmot*2.11592931e-11f)));
 
 	DICCP->IpRPM = DICCF->IfRPM;
 	DICCP->IpI = DICCF->IfI;

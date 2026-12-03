@@ -50,7 +50,7 @@ DMA_HandleTypeDef hdma_adc2;
 FDCAN_HandleTypeDef hfdcan1;
 
 /* USER CODE BEGIN PV */
-#define DMA_CH1 4
+#define DMA_CH1 6
 #define DMA_CH2 2
 uint32_t DICCDMA1[DMA_CH1];
 uint32_t DICCDMA2[DMA_CH2];
@@ -135,6 +135,7 @@ int main(void)
 	  uint8_t Msg2[8] = {0};
 	  uint8_t Msg3[8] = {0};
 	  uint8_t Msg4[8] = {0};
+	  uint8_t Msg5[4] = {0};
 
 	  DIG2DICCF(&DICCF);
 
@@ -142,7 +143,7 @@ int main(void)
 
 	  DICCF2DICCP(&DICCF, &DICCP);
 
-	  CAN_Msg_Maker(&DICCP, Msg1, Msg2, Msg3, Msg4);
+	  CAN_Msg_Maker(&DICCP, Msg1, Msg2, Msg3, Msg4, Msg5);
 
 	  if((HAL_GetTick() - LastCANSendTime) >= 100)
 	  {
@@ -153,6 +154,8 @@ int main(void)
 		  CAN_Send(&hfdcan1, 0x202, Msg3, 8);
 
 		  CAN_Send(&hfdcan1, 0x203, Msg4, 8);
+
+		  CAN_Send(&hfdcan1, 0x203, Msg4, 4);
 
 		  LastCANSendTime = HAL_GetTick();
 	  }

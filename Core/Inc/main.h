@@ -100,6 +100,8 @@ typedef struct {
 		uint16_t RfANLtempininv;
 		uint16_t RfANLtempinmot;
 		uint16_t RfANLtempoutmot;
+		uint16_t RfANLRRsus;
+		uint16_t RfANLRLsus;
 		//Digital
 		uint8_t RfSDChvd;
 		uint8_t RfSDCtsms;
@@ -124,10 +126,12 @@ typedef struct {
 	//Analog
 	uint16_t RpSIGlvs;
 	uint16_t RpSHU;
-	uint16_t RfANLtempoutinv;
-	uint16_t RfANLtempininv;
-	uint16_t RfANLtempinmot;
-	uint16_t RfANLtempoutmot;
+	uint16_t RpANLtempoutinv;
+	uint16_t RpANLtempininv;
+	uint16_t RpANLtempinmot;
+	uint16_t RpANLtempoutmot;
+	uint16_t RpANLRRsus;
+	uint16_t RpANLRLsus;
 	//Digital
 	uint8_t RpSDChvd;
 	uint8_t RpSDCtsms;
