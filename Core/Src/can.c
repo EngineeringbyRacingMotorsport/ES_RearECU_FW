@@ -145,7 +145,7 @@
 			{
 				if(RxHeader.Identifier == 0x100)
 				{
-					DICCP.FpANLbrake = RxData[4];
+					DICCP.FpANLbrake = RxData[2];
 				}
 				if(RxHeader.Identifier == 0x101)
 				{
