@@ -8,14 +8,15 @@
 #include "f2p.h"
 
 void DMA2DICCF(volatile DICCF_t *DICCF, uint32_t *buffer1, uint32_t *buffer2) {
-	DICCF->RfANLtempoutinv = buffer1[0];
-	DICCF->RfANLtempininv = buffer1[1];
-	DICCF->RfANLtempinmot = buffer1[2];
-	DICCF->RfANLtempoutmot = buffer1[3];
-	DICCF->RfANLRLsus = buffer1[11];
-	DICCF->RfANLRRsus = buffer1[14];
-	DICCF->RfSHU = buffer2[3];
-	DICCF->RfSIGlvs = buffer2[11];
+	DICCF->RfANLtempoutinv 	= 	buffer1[0];
+	DICCF->RfANLtempininv 	= 	buffer1[1];
+	DICCF->RfANLtempinmot 	= 	buffer1[2];
+	DICCF->RfANLtempoutmot 	= 	buffer1[3];
+	DICCF->RfANLRLsus 		= 	buffer1[4];
+	DICCF->RfANLRRsus 		= 	buffer1[5];
+
+	DICCF->RfSHU 			= 	buffer2[0];
+	DICCF->RfSIGlvs 		=	buffer2[1];
 }
 
 void DIG2DICCF(volatile DICCF_t *DICCF){
