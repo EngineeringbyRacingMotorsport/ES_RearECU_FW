@@ -160,6 +160,8 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 				}
 				if (RxHeader.Identifier == 0x103)
 				{
+					Bamocar_Configured = 1;
+					last_inverter_rx = HAL_GetTick();
 					if ((RxData[0] & 0xFF) == 0x4A)
 					{
 						uint16_t raw = (uint16_t)RxData[1] | ((uint16_t)RxData[2] << 8);
@@ -202,6 +204,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 						}
 
 						DICCP.IpANLmaxt = temp;
+						DICCP.IpT_IGBT  = temp;
 					}
 					else if ((RxData[0] & 0xFF) == 0x49)
 					{
@@ -254,11 +257,21 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 						}
 
 						DICCP.MpANLmaxt = (int16_t)temp;
+						DICCP.IpT_Mot   = (int16_t)temp;
+					}
+					else if ((RxData[0] & 0xFF) == 0x30)
+					{
+						DICCP.IpRPM = (int16_t)((uint16_t)RxData[1] | ((uint16_t)RxData[2] << 8));
+					}
+					else if (RxData[0] == 0x8F)           // errores (bytes 1-2) y avisos (bytes 3-4)
+					{
+						DICCP.IpErrL1 = RxData[1];
+						DICCP.IpErrH1 = RxData[2];
+						DICCP.IpErrL2 = RxData[3];
+						DICCP.IpErrH2 = RxData[4];
 					}
 				}
 			}
-			Bamocar_Configured = 1;
-			last_inverter_rx = HAL_GetTick();
 		}
 	}
 }
