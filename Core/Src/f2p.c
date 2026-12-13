@@ -39,8 +39,8 @@ void DICCF2DICCP(volatile DICCF_t *DICCF, volatile DICCP_t *DICCP) {
 	DICCP->RpSTAbrkledG = DICCF->RfSTAbrkledG;
 	DICCP->RpSTAbrkledB = DICCF->RfSTAbrkledB;
 
-	DICCP->RpSIGlvs = ((DICCF->RfSIGlvs*3.3)/2095)*9.195;
-	DICCP->RpSHU = ((DICCF->RfSHU*3.3)/2095)/(0.13*100)*1000;
+	DICCP->RpSIGlvs = ((DICCF->RfSIGlvs*3.3)/4096)*9.195;
+	DICCP->RpSHU = ((DICCF->RfSHU*3.3)/4096)/(0.13*100)*1000;
 
 	DICCP->RpANLRRsus = (DICCF->RfANLRRsus*75)/4096;
 	DICCP->RpANLRLsus = (DICCF->RfANLRLsus*75)/4096; ;
